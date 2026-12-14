@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>County rural health clinics in Nebraska | Nebraska Journalism AI Workshop</title>
+  <meta name="claude:search" content="A data app showing the certified rural health clinics in each Nebraska county, from the state's monthly roster. Readers pick or search a county to see its clinics, who runs them, and which opened or closed since the last roster. Includes all 93 counties, so counties with none show as zero. Minimal black-and-white styling with sortable tables and CSV downloads.">
+  <meta name="description" content="The certified rural health clinics in each Nebraska county, and how they change.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the data</a>
+  <header class="site">
+    <div class="wrap"><a class="wordmark" href="https://nebraska-journalism-ai.github.io/">Nebraska Journalism AI Workshop</a></div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>What rural health clinics does your county have?</h1>
+    <p class="lede">Federally certified rural health clinics, by county and city, from the state's monthly roster. Built for local newsrooms tracking access to primary care in rural Nebraska.</p>
+
+    <section aria-labelledby="state-h" class="statewide">
+      <h2 id="state-h" class="visually-hidden">Statewide</h2>
+      <div class="stats" id="statewide"></div>
+    </section>
+
+    <section aria-labelledby="pick-h" class="controls">
+      <h2 id="pick-h">Pick a place</h2>
+      <div class="row">
+        <label for="search">Search counties and cities</label>
+        <input id="search" type="search" placeholder="Type a county or city, like Holt or O’Neill" autocomplete="off">
+      </div>
+      <div class="row">
+        <label for="county">County</label>
+        <select id="county"><option value="">All counties</option></select>
+      </div>
+    </section>
+
+    <section aria-live="polite" id="view"></section>
+
+    <section class="downloads" aria-labelledby="dl-h">
+      <h2 id="dl-h">Download</h2>
+      <ul>
+        <li><button type="button" id="dl-view">What you're looking at (CSV)</button></li>
+        <li><a href="data/latest.csv" download>Every rural health clinic in the newest roster (CSV)</a></li>
+      </ul>
+    </section>
+
+    <section class="about" aria-labelledby="about-h">
+      <h2 id="about-h">About the data</h2>
+      <p id="asof"></p>
+      <ul>
+        <li><strong>Rural health clinics</strong> are primary care clinics in rural, underserved areas that Medicare certifies and pays at special rates. Many are run by a local hospital, which shows as the licensee.</li>
+        <li><strong>Opened and closed</strong> compare Medicare provider numbers between the two newest rosters.</li>
+        <li>Clinics without that certification, such as many doctors' offices in towns and cities, are not on this roster.</li>
+        <li>The roster is a PDF that the Workshop parses each month; parsing errors are possible. Check a surprising number against the <a href="https://dhhs.ne.gov/licensure/Documents/RHC%20Roster.pdf">state's roster</a> before you publish it.</li>
+      </ul>
+      <p>Source: Nebraska Department of Health and Human Services, Rural Health Clinic Roster. Data and code: <a href="https://github.com/nebraska-journalism-ai/dhhs-rural-health-clinics">dhhs-rural-health-clinics</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <p class="name">Nebraska Journalism AI Workshop</p>
+      <p>Open data and tools for Nebraska newsrooms.</p>
+      <p>In partnership with the College of Journalism and Mass Communications, University of Nebraska&ndash;Lincoln.</p>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
